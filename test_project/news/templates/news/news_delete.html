@@ -1,0 +1,35 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Видалення статті{% endblock %}
+
+{% block content %}
+<div class="features">
+    <div class="delete-container">
+        <h1><i class="fas fa-exclamation-circle"></i> Видалити статтю?</h1>
+
+        <div class="delete-preview">
+            <h3>{{ object.title }}</h3>
+            <p class="text-muted">
+                <small>
+                    <i class="far fa-calendar"></i> {{ object.date|date:"d.m.Y H:i" }}
+                </small>
+            </p>
+            <div class="preview-text">
+                {{ object.full_text|truncatewords:30 }}
+            </div>
+        </div>
+
+        <form method="post" class="delete-form">
+            {% csrf_token %}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-trash-alt"></i> Підтвердити видалення
+                </button>
+                <a href="{% url 'news_detail' object.pk %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Відмінити
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

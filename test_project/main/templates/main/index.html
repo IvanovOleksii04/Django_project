@@ -1,0 +1,50 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title animate__animated animate__fadeInDown">Ласкаво просимо до <span>Test_Project</span></h1>
+        <p class="hero-text animate__animated animate__fadeIn animate__delay-1s">Експериментальний проект на Django для вивчення веб-розробки</p>
+
+        <div class="cta-buttons animate__animated animate__fadeInUp animate__delay-1s">
+            <a href="{% url 'news_home' %}" class="btn btn-primary">
+                <i class="fas fa-newspaper"></i> Перейти до новин
+            </a>
+            <a href="{% url 'about' %}" class="btn btn-outline">
+                <i class="fas fa-user-tie"></i> Про автора
+            </a>
+        </div>
+    </div>
+
+    <div class="projects-grid animate__animated animate__fadeIn animate__delay-2s">
+        <div class="project-card">
+            <div class="project-icon">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <h3>Проект 1</h3>
+            <p>Опис проекту або статус розробки</p>
+            <button class="project-btn">Детальніше</button>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <h3>Проект 2</h3>
+            <p>Опис проекту або статус розробки</p>
+            <button class="project-btn">Детальніше</button>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <h3>Проект 3</h3>
+            <p>Опис проекту або статус розробки</p>
+            <button class="project-btn">Детальніше</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+
+{% block title %}Про автора{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <div class="author-card">
+        <div class="author-header">
+            <img src="{% static 'main/img/author.png' %}" alt="Фото автора" class="author-photo">
+            <h1>Про автора</h1>
+            <div class="author-social">
+                <a href="https://github.com/IvanovOleksii04"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/oleksii-ivanov-a4a62b34b/"><i class="fab fa-linkedin"></i></a>
+                <a href="https://t.me/exe404exe"><i class="fab fa-telegram"></i></a>
+                <a href="https://www.instagram.com/oleksiiiv_/"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="author-content">
+            <div class="author-bio">
+                <h2><i class="fas fa-user-graduate"></i> Біографія</h2>
+                <p>Тестовий текст про професійний шлях автора, його досвід та досягнення. Тут може бути кілька абзаців тексту, який розкриває особливості роботи автора.</p>
+            </div>
+
+            <div class="author-skills">
+                <h2><i class="fas fa-code"></i> Навички</h2>
+                <div class="skills-list">
+                    <span class="skill-tag">Django</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">HTML/CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                </div>
+            </div>
+
+            <div class="author-projects">
+                <h2><i class="fas fa-project-diagram"></i> Проекти</h2>
+                <ul class="projects-list">
+                    <li>Цей сайт (Django)</li>
+                    <li>Інші тестові проекти</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="author-footer">
+            <a href="{% url 'home' %}" class="btn btn-warning">
+                <i class="fas fa-home"></i> На головну
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

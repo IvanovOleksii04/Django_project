@@ -1,0 +1,30 @@
+{% extends 'main/layout.html' %}
+
+{% block title %} Новини сайту {% endblock %}
+
+{% block content %}
+    <div class="features">
+        <h1>НОВИНИ САЙТУ ТА ІСТОРІЯ ОНОВЛЕНЬ</h1>
+
+        <a href="{% url 'home' %}">
+            <button class="btn btn-warning">
+                <i class="fas fa-home"></i> На головну
+            </button>
+        </a>
+
+        {% if news %}
+            {% for el in news %}
+                <div class="alert alert-warning">
+                    <h3>{{ el.title }}</h3>
+                    <p>{{ el.anons }}</p>
+                    <div class="article-meta">  <!-- Новий блок для мета-даних -->
+                        <span class="article-date">{{ el.date|date:"d.m.Y H:i" }}</span>
+                        <a href="{% url 'news_detail' el.id %}" class="btn btn-read-more">Читати статтю</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Статті відсутні.</p>
+        {% endif %}
+    </div>
+{% endblock %}

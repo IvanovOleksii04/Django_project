@@ -1,0 +1,14 @@
+{% extends 'main/layout.html' %}
+{% load static %}
+{% block title %} Рулетка {% endblock %}
+
+{% block content %}
+    <div class="roulette-container" style="width: 100%; overflow: hidden;">
+        <canvas id="canvas" width="500" height="500" style="display: block;"></canvas>
+        <button id="spin" class="spin-button">Spin!</button>
+        <div id="result" class="result-display"></div>
+    </div>
+
+    <link rel="stylesheet" href="{% static 'roulette/css/wheel.css' %}">
+    <script src="{% static 'roulette/js/wheel.js' %}"></script>
+{% endblock %}

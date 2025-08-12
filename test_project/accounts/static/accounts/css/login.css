@@ -1,0 +1,139 @@
+/* ====== Base Styles ====== */
+body {
+    background:  #242424 !important;
+    min-height: 100vh;
+}
+
+/* ====== Login Container ====== */
+.login-container-real {
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 2.5rem 2rem;
+    background: linear-gradient(135deg, #322F3D 0%, #2A3A38 100%);
+    border-radius: 1.5rem;
+    color: #e0e0e0;
+    border-left: 6px solid #ffc107;
+    backdrop-filter: blur(4px);
+    transition: box-shadow 0.3s, transform 0.2s;
+}
+
+/* ====== Form Elements ====== */
+.login-container-real .form-icon {
+    font-size: 2.5rem;
+    color: #ffc107;
+    margin-bottom: 10px;
+}
+
+.login-container-real h2 {
+    color: #ffc107;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.login-container-real label {
+    color: #ffc107;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.login-container-real input.form-control[type="text"],
+.login-container-real input.form-control[type="password"] {
+    background: #2A3A38 !important;
+    color: #ffc107 !important;
+    border: 1.5px solid #ffc107 !important;
+    border-radius: 8px !important;
+    padding: 12px;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    box-shadow: none !important;
+    outline: none !important;
+    transition: border-color 0.2s;
+}
+
+/* ====== Placeholder & Autofill ====== */
+/* Chrome */
+.login-container-real input.form-control:-webkit-autofill,
+.login-container-real input.form-control:-webkit-autofill:focus,
+.login-container-real input.form-control:-webkit-autofill:hover,
+.login-container-real input.form-control:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 100px #2A3A38 inset !important;
+    box-shadow: 0 0 0 100px #2A3A38 inset !important;
+    color: #ffc107 !important;
+    -webkit-text-fill-color: #ffc107 !important;
+    border: 1.5px solid #ffc107 !important;
+}
+/* Firefox */
+.login-container-real input.form-control:-moz-autofill {
+    box-shadow: 0 0 0 100px #2A3A38 inset !important;
+    color: #ffc107 !important;
+}
+/* Edge */
+.login-container-real input.form-control:-ms-input-placeholder {
+    color: #ffc107 !important;
+    opacity: 0.6 !important;
+}
+
+/* Placeholder */
+.login-container-real input.form-control[type="text"]::placeholder,
+.login-container-real input.form-control[type="password"]::placeholder {
+    color: #ffc107 !important;
+    opacity: 0.6 !important;
+}
+
+/* ====== Feedback & Alerts ====== */
+.login-container-real .invalid-feedback {
+    color: #dc3545;
+    font-size: 0.95rem;
+    margin-top: 2px;
+}
+
+.login-container-real .alert-danger {
+    background: #3a2f00;
+    color: #ffc107;
+    border-left: 5px solid #dc3545;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.08);
+}
+
+/* ====== Buttons ====== */
+.login-container-real .btn-primary {
+    background-color: #ffc107;
+    color: #3a2f00;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 12px 0;
+    margin-top: 10px;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.18);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-container-real .btn-primary:hover {
+    background-color: #ffca28;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 16px rgba(255, 193, 7, 0.22);
+}
+
+/* ====== Links ====== */
+.login-container-real .mt-3 a {
+    color: #ffc107;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.login-container-real .mt-3 a:hover {
+    color: #ffca28;
+    text-decoration: underline;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 600px) {
+    .login-container {
+        max-width: 98vw;
+        padding: 1.2rem 0.5rem;
+    }
+}
