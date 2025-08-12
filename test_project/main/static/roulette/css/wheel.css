@@ -6,7 +6,7 @@
     justify-content: center;
     margin: 40px auto;
     max-width: 600px;
-    background: #2d2d2d;
+    background: linear-gradient(135deg, #322F3D 0%, #242424 100%);
     padding: 30px;
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
@@ -14,7 +14,6 @@
 }
 
 #canvas {
-    background-color: #322F3D;
     border-radius: 50%;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
     transition: transform 0.3s ease;

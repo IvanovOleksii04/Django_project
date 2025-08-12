@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from .forms import RegistrationForm
+from django.views.decorators.http import require_POST
 
 def login_view(request):
     if request.method == 'POST':
@@ -24,6 +25,7 @@ def register_view(request):
         form = RegistrationForm()
     return render(request, 'accounts/register.html', {'form': form})
 
+@require_POST
 def logout_view(request):
     logout(request)
     return redirect('login')

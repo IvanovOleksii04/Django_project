@@ -17,6 +17,13 @@
         <div class="logo-container">
             <img src="{% static 'main/img/rocket-lunch.png' %}" alt="Логотип" class="site-logo">
             <span class="logo">test_project</span>
+            <div class="user-info">
+                {% if request.user.is_authenticated %}
+                    <i class="fa-solid fa-user"></i>
+                    <span class="username">{{ request.user.get_full_name|default:request.user.username }}</span>
+
+                {% endif %}
+            </div>
         </div>
         <ul>
             <li class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">

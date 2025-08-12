@@ -9,7 +9,7 @@ aside {
     float: left;
     background: #322F3D;
     width: 20%;
-    padding: 2.5%;
+    padding: 2%;
     color: #E0E0E0;
     border-right: 5px solid #2A3A38;
     position: fixed;
@@ -21,6 +21,8 @@ aside {
 .logo-container {
     display: flex;
     align-items: center;
+    justify-content: center;
+    flex-wrap: wrap; /* allow items to wrap to next line */
     margin-bottom: 20px;
     padding-bottom: 20px;
     border-bottom: 1px solid #3a3a3a;
@@ -46,6 +48,47 @@ aside {
     font-weight: bold;
     color: #ffc107;
     text-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+}
+
+/* User info in header */
+.logo-container .user-info {
+    /* move below logo row */
+    flex-basis: 100%;
+    margin-left: 0;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #E0E0E0;
+    background: rgba(255, 193, 7, 0.08);
+    border: 1px solid rgba(255, 193, 7, 0.25);
+    padding: 6px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.logo-container .user-info .greeting {
+    color: #cfcfcf;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.logo-container .user-info .username {
+    color: #ffc107;
+    font-weight: 600;
+    text-shadow: 0 0 6px rgba(255, 193, 7, 0.2);
+}
+
+.logo-container .user-info i {
+    color: #ffc107;
+    font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+    .logo-container .user-info {
+      display: none; /* hide on narrow sidebars to avoid overflow */
+    }
 }
 
 /* Оновлені стилі для навігації */
@@ -212,7 +255,7 @@ aside ul li a i {
 
 
 main {
-    margin-left: 25%;
+    margin-left: 23%;
     padding: 20px;
     width: 75%;
     color: #fff;
