@@ -1,0 +1,142 @@
+{% load static %}
+<!doctype html>
+<html lang="ua">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %} {% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'weather/css/weather.css' %}">
+</head>
+<body>
+    <aside>
+        <form method="POST" class="search-form">
+            {% csrf_token %}
+            <input type="text" placeholder="Введіть назву міста" name="city" value="{{ city }}" class="search-input">
+            <button type="submit" class="search-btn" aria-label="Пошук">
+                <!-- white monochrome search icon -->
+                <svg class="icon icon-search" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" stroke="white" stroke-width="2"/>
+                    <path d="M20 20L16.65 16.65" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </form>
+
+        <h3 class="panel-title">Weather Details...</h3>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if description %}
+            <p class="condition">{{ description|upper }}</p>
+        {% endif %}
+
+        <ul class="metrics">
+            <li>
+                <span>Температура макс</span>
+                <span class="value">{{ temp_max }}°C</span>
+                <span class="micon" aria-hidden="true">
+                    <!-- thermometer up -->
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 14.5V5a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0Z" stroke="white" stroke-width="1.6"/>
+                        <path d="M12 8v7" stroke="white" stroke-width="1.6"/>
+                    </svg>
+                </span>
+            </li>
+            <li>
+                <span>Температура мінімальна</span>
+                <span class="value">{{ temp_min }}°C</span>
+                <span class="micon" aria-hidden="true">
+                    <!-- thermometer down -->
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 14.5V5a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0Z" stroke="white" stroke-width="1.6"/>
+                        <path d="M12 12v3" stroke="white" stroke-width="1.6"/>
+                    </svg>
+                </span>
+            </li>
+            <li>
+                <span>Вологість</span>
+                <span class="value">{{ humidity }}%</span>
+                <span class="micon" aria-hidden="true">
+                    <!-- droplet -->
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3s6 6.3 6 10.2A6 6 0 1 1 6 13.2C6 9.3 12 3 12 3Z" stroke="white" stroke-width="1.6"/>
+                    </svg>
+                </span>
+            </li>
+            <li>
+                <span>Хмарність</span>
+                <span class="value">{{ clouds }}%</span>
+                <span class="micon" aria-hidden="true">
+                    <!-- cloud -->
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7 8.5 4.5 4.5 0 0 0 7 18Z" stroke="white" stroke-width="1.6"/>
+                    </svg>
+                </span>
+            </li>
+            <li>
+                <span>Швидкість вітру</span>
+                <span class="value">{{ wind }} м/с</span>
+                <span class="micon" aria-hidden="true">
+                    <!-- wind -->
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 8h10a3 3 0 1 0-3-3" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+                        <path d="M3 12h14a3 3 0 1 1-3 3" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                </span>
+            </li>
+        </ul>
+
+        <hr class="divider"/>
+        <h3 class="panel-title">Прогноз погоди на сьогодні...</h3>
+        <!-- Optional: add forecast items here later -->
+    </aside>
+
+    <main>
+        <section class="current-weather">
+            {% if not error %}
+                <div class="current-wrap">
+                    <div class="temp">{{ temp|floatformat:0|default:"--" }}°</div>
+                    <div class="city">{{ city }}</div>
+                    {% if anim_icon %}
+                        <div class="wx-anim">
+                            <div class="icon {{ anim_icon }}">
+                                {% if anim_icon == 'sunny' %}
+                                    <div class="sun"><div class="rays"></div></div>
+                                {% elif anim_icon == 'cloudy' %}
+                                    <div class="cloud"></div>
+                                    <div class="cloud"></div>
+                                {% elif anim_icon == 'rainy' %}
+                                    <div class="cloud"></div>
+                                    <div class="rain"></div>
+                                {% elif anim_icon == 'sun-shower' %}
+                                    <div class="cloud"></div>
+                                    <div class="sun"><div class="rays"></div></div>
+                                    <div class="rain"></div>
+                                {% elif anim_icon == 'thunder-storm' %}
+                                    <div class="cloud"></div>
+                                    <div class="lightning">
+                                        <div class="bolt"></div>
+                                        <div class="bolt"></div>
+                                    </div>
+                                {% elif anim_icon == 'flurries' %}
+                                    <div class="cloud"></div>
+                                    <div class="snow">
+                                        <div class="flake"></div>
+                                        <div class="flake"></div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                    <div class="subline">
+                        {% if time %}<span class="time">{{ time }}</span>{% endif %}
+                        {% if day %}<span class="sep">&nbsp;&ndash;&nbsp;</span><span class="date">{{ day }}</span>{% endif %}
+                    </div>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

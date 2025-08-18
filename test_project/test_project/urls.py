@@ -23,4 +23,5 @@ urlpatterns = [
     path('', include('main.urls')),
     path('news/', include('news.urls')),
     path('accounts/', include('accounts.urls')),
+    path('weather/', include('weather.urls')),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

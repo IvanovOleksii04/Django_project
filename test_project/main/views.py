@@ -16,7 +16,6 @@ def about(request):
 def roulette(request):
     return render(request, 'main/roulette.html')
 
-
 @login_required
 def update_streak(request):
     # Отримуємо поточний час у часовому поясі користувача

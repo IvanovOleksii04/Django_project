@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'main',
     'news',
     'accounts',  # Newly added app for user accounts
+    'weather',
 ]
 
 MIDDLEWARE = [
